@@ -2,9 +2,11 @@
 
 Flutter (Dart) com arquitetura **MVVM + Provider**. Fala com os 4 microserviços (portas 8001–8004).
 
-## Primeira execução (Windows PowerShell)
+## Primeira execução
 
-Pré-requisitos: [Flutter SDK](https://docs.flutter.dev/get-started/install/windows), Android Studio (emulador) e o backend a correr (`docker compose up --build` na raiz do repositório).
+Pré-requisitos: [Flutter SDK](https://docs.flutter.dev/get-started/install), Android Studio (emulador) e o backend a correr (`docker compose up --build` na raiz do repositório).
+
+**Windows (PowerShell)**
 
 ```powershell
 cd mobile_app
@@ -15,6 +17,18 @@ flutter run                  # com o emulador Android aberto
 ```
 
 Se o PowerShell bloquear o script: `Set-ExecutionPolicy -Scope Process Bypass` e volta a executar.
+
+**Linux / macOS**
+
+```bash
+cd mobile_app
+flutter create --org pt.tastelume --project-name tastelume --platforms=android,ios .
+# aplicar as permissões descritas em «Configuração manual» abaixo
+flutter pub get
+flutter analyze
+flutter test
+flutter run                  # com o emulador Android aberto
+```
 
 ### Configuração manual (alternativa ao script)
 

@@ -14,10 +14,12 @@ Flutter (MVVM + Provider) + 4 microserviços FastAPI, cada um com a sua base de 
 | **App Flutter** (`mobile_app/`) | ✅ Escrita; testes unitários incluídos — compilar e executar com `flutter analyze` / `flutter run` |
 | **Seed de dados** (`scripts/seed.py`) | ✅ Idempotente, só biblioteca padrão do Python |
 | **Teste ponta-a-ponta** (`scripts/e2e_local.py`) | ✅ 19 verificações, incluindo desligar serviços |
-| **Docker Compose** | ⚠️ Escrito e validado em YAML; **ainda por executar** com Docker/PostgreSQL reais |
+| **Docker Compose** | ✅ Validado com Docker/PostgreSQL reais: 8 containers healthy, fluxos E2E e degradação graciosa verificados |
 | Relatório e guião do vídeo | 📝 Rascunhos em `docs/` |
 
-## Arrancar tudo (Windows PowerShell)
+## Arrancar tudo
+
+**Windows (PowerShell)**
 
 ```powershell
 # 1) Backend
@@ -33,6 +35,26 @@ cd mobile_app
 flutter run
 ```
 
+**Linux / macOS**
+
+```bash
+# 1) Backend
+cp .env.example .env
+docker compose up --build
+
+# 2) Dados de demonstração (noutro terminal, na raiz do projeto)
+python3 scripts/seed.py           # contas: ana_cozinha, rui_chef, ... / password Tastelume123
+
+# 3) App — gera a pasta android/ e configura o manifest (permissões + HTTP em dev)
+cd mobile_app
+flutter create --org pt.tastelume --project-name tastelume --platforms=android .
+# Editar android/app/src/main/AndroidManifest.xml:
+#   <manifest>:  <uses-permission android:name="android.permission.INTERNET"/>
+#   <application android:usesCleartextTraffic="true" ...>
+flutter pub get
+flutter run                     # com o emulador Android aberto
+```
+
 | Serviço | Porta | Swagger |
 |---|---|---|
 | Users | 8001 | http://localhost:8001/docs |
@@ -44,7 +66,7 @@ Cada serviço aplica as suas migrações (`alembic upgrade head`) ao arrancar.
 
 ## Testes
 
-Ver [docs/testes.md](docs/testes.md). Resumo: `python -m pytest -q` em cada pasta de `services/`; `python scripts\e2e_local.py` (sem Docker); `flutter test` em `mobile_app/`.
+Ver [docs/testes.md](docs/testes.md). Resumo: `python -m pytest -q` em cada pasta de `services/`; `python scripts/e2e_local.py` (sem Docker); `flutter test` em `mobile_app/`.
 
 ## Endereço do backend na app
 

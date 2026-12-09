@@ -30,7 +30,7 @@ Flutter com **MVVM + Provider** (`mobile_app/README.md`):
 Pontos técnicos: sessão em `flutter_secure_storage`; *polling* (30 s) do emblema de notificações e (5 s) das mensagens, por o backend não ter tempo real; gostos otimistas com reversão; `image_picker` para câmara/galeria; paginação infinita; deteção de sessão expirada (401) com regresso ao login.
 
 ## 5. Testes
-Ver `docs/testes.md`: 104 testes de backend, 19 verificações ponta-a-ponta (incluindo desligar serviços) e testes unitários Flutter.
+Ver `docs/testes.md`: 104 testes de backend, 19 verificações ponta-a-ponta (incluindo desligar serviços), testes unitários Flutter e validação da stack completa com Docker Compose/PostgreSQL reais (8 containers `healthy`, fluxos E2E e degradação graciosa confirmados com `docker compose stop`).
 
 ## 6. Limitações e trabalho futuro
 Notificações push/WebSocket; HTTPS e gestão de segredos; testes de widgets e de integração no dispositivo; moderação de conteúdos; cache offline na app.
