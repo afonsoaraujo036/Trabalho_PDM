@@ -81,6 +81,8 @@ class AuthGate extends StatelessWidget {
             Navigator.of(context).popUntil((route) => route.isFirst);
         });
         return const LoginScreen();
+      case AuthStatus.guest:
+        return const HomeShell(key: ValueKey('guest'));
       case AuthStatus.loggedIn:
         return ChangeNotifierProvider<NotificationsViewModel>(
           key: ValueKey(auth.me!.id),

@@ -22,6 +22,9 @@ class SearchViewModel extends BaseViewModel {
   bool loadingMore = false;
   bool searched = false;
   String? error;
+  String? loadMoreError;
+  bool hasMoreUsers = false;
+  int _userOffset = 0;
   int _generation = 0;
 
   bool get hasMoreRecipes => recipeResults.length < recipeTotal;
@@ -40,6 +43,10 @@ class SearchViewModel extends BaseViewModel {
   Future<void> search([String? text]) async {
     if (text != null) query = text;
     final gen = ++_generation;
+    loadingMore = false;
+    loadMoreError = null;
+    hasMoreUsers = false;
+    _userOffset = 0;
     final q = query.trim();
     if (q.isEmpty) {
       recipeResults = [];
@@ -67,6 +74,8 @@ class SearchViewModel extends BaseViewModel {
         final users = await _users.search(q);
         if (gen != _generation) return;
         userResults = users;
+        _userOffset = users.length;
+        hasMoreUsers = users.length == 20;
       }
       searched = true;
     } catch (e) {
@@ -78,8 +87,30 @@ class SearchViewModel extends BaseViewModel {
   }
 
   Future<void> loadMore() async {
-    if (mode != SearchMode.recipes || loading || loadingMore || !hasMoreRecipes)
+    if (loading || loadingMore || !searched || error != null ||
+        (mode == SearchMode.users ? !hasMoreUsers : !hasMoreRecipes)) {
       return;
+    }
+    if (mode == SearchMode.users) {
+      final gen = _generation;
+      loadingMore = true;
+      loadMoreError = null;
+      notifyListeners();
+      try {
+        final users = await _users.search(query.trim(), offset: _userOffset);
+        if (gen != _generation) return;
+        final known = userResults.map((u) => u.id).toSet();
+        userResults = [...userResults, ...users.where((u) => known.add(u.id))];
+        _userOffset += users.length;
+        hasMoreUsers = users.length == 20;
+      } catch (e) {
+        if (gen != _generation) return;
+        loadMoreError = errorText(e);
+      }
+      loadingMore = false;
+      notifyListeners();
+      return;
+    }
     final gen = _generation;
     final q = query.trim();
     loadingMore = true;
@@ -98,6 +129,7 @@ class SearchViewModel extends BaseViewModel {
     } catch (_) {
       // Mantém os resultados já carregados.
     }
+    if (gen != _generation) return;
     loadingMore = false;
     notifyListeners();
   }

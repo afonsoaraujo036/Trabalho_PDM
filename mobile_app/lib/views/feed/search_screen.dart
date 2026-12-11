@@ -143,6 +143,18 @@ class _Results extends StatelessWidget {
                   overflow: TextOverflow.ellipsis),
               onTap: () => openProfile(context, u.id),
             ),
+          if (vm.loadingMore)
+            const Padding(
+              padding: EdgeInsets.all(16),
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else if (vm.loadMoreError != null)
+            InlineNotice(message: vm.loadMoreError!, onRetry: vm.loadMore)
+          else if (vm.hasMoreUsers)
+            TextButton(
+              onPressed: vm.loadMore,
+              child: const Text('Carregar mais utilizadores'),
+            ),
         ],
       );
     }

@@ -68,9 +68,13 @@ class CollectionViewModel extends BaseViewModel {
       if (collection.recipeIds.isEmpty) {
         recipes = [];
       } else {
-        final ids = collection.recipeIds.take(50).toList();
-        final page = await _recipes.list(ids: ids, limit: 50, sort: 'recent');
-        final byId = {for (final r in page.items) r.id: r};
+        final ids = collection.recipeIds;
+        final byId = <int, Recipe>{};
+        for (var offset = 0; offset < ids.length; offset += 50) {
+          final batch = ids.skip(offset).take(50).toList();
+          final page = await _recipes.list(ids: batch, limit: 50, sort: 'recent');
+          byId.addEntries(page.items.map((r) => MapEntry(r.id, r)));
+        }
         // Mantém a ordem da lista (mais recentes primeiro); receitas apagadas simplesmente não aparecem.
         recipes = [
           for (final id in ids)

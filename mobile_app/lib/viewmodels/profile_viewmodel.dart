@@ -9,7 +9,7 @@ class ProfileViewModel extends BaseViewModel {
   final int userId;
   final UsersApi _users;
   final RecipeApi _recipes;
-  final int myId;
+  final int? myId;
 
   UserProfile? user;
   bool loading = true;

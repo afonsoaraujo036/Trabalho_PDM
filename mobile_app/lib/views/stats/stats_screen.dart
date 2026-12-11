@@ -31,13 +31,20 @@ class _StatsViewState extends State<_StatsView> {
   Widget build(BuildContext context) {
     final vm = context.watch<StatsViewModel>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Estatísticas')),
+      appBar: AppBar(title: const Text('Atividade no período')),
       body: RefreshIndicator(
         onRefresh: vm.load,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(16),
           children: [
+            const Text(
+              'Atividade registada no período selecionado, não os totais atuais. '
+              'Retirar um gosto ou apagar um comentário não reduz estes números. '
+              'Nas receitas, contam apenas ações de outras pessoas ou visitantes. '
+              'Ações não recebidas durante falhas de serviços podem não aparecer.',
+            ),
+            const SizedBox(height: 12),
             Wrap(
               spacing: 8,
               children: [

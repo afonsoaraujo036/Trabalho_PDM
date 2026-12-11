@@ -1,4 +1,7 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:tastelume/views/navigation.dart';
 import 'package:tastelume/core/api_client.dart';
 import 'package:tastelume/core/config.dart';
 import 'package:tastelume/core/token_storage.dart';
@@ -49,6 +52,42 @@ void main() {
     users = FakeUsersApi();
     client = ApiClient();
     auth = AuthViewModel(client, users, storage);
+  });
+
+  test('visitante remove identidade e token da sessão anterior', () async {
+    await auth.login('ana', 'password');
+    auth.browseAsGuest();
+    expect(auth.status, AuthStatus.guest);
+    expect(auth.me, isNull);
+    expect(client.token, isNull);
+    expect(storage.value, isNull);
+  });
+
+  test('visitante pode regressar ao login', () async {
+    auth.browseAsGuest();
+    await auth.logout();
+    expect(auth.status, AuthStatus.loggedOut);
+    expect(auth.me, isNull);
+  });
+
+  testWidgets('visitante não abre mensagens e recebe pedido de login', (tester) async {
+    auth.browseAsGuest();
+    await tester.pumpWidget(ChangeNotifierProvider<AuthViewModel>.value(
+      value: auth,
+      child: MaterialApp(home: Scaffold(body: Builder(
+        builder: (context) => TextButton(
+          onPressed: () => openMessages(context),
+          child: const Text('Abrir mensagens'),
+        ),
+      ))),
+    ));
+    await tester.tap(find.text('Abrir mensagens'));
+    await tester.pump();
+    expect(find.text('Entra na tua conta para usar esta funcionalidade.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Entrar'));
+    await tester.pump();
+    expect(auth.status, AuthStatus.loggedOut);
   });
 
   test('sem token guardado → loggedOut', () async {

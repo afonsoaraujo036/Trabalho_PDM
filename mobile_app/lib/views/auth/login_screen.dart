@@ -186,6 +186,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           : Text(_register ? 'Criar conta' : 'Entrar'),
                     ),
                     TextButton(
+                      onPressed: auth.busy ? null : auth.browseAsGuest,
+                      child: const Text('Continuar como visitante'),
+                    ),
+                    TextButton(
                       onPressed: () => setState(() => _register = !_register),
                       child: Text(
                           _register ? 'Já tenho conta' : 'Criar conta nova'),

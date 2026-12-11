@@ -38,7 +38,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       widget.userId,
       context.read<UsersApi>(),
       context.read<RecipeApi>(),
-      context.read<AuthViewModel>().me!.id,
+      context.read<AuthViewModel>().me?.id,
     )..load();
   }
 
@@ -191,6 +191,7 @@ class _ProfileView extends StatelessWidget {
                             onPressed: vm.followBusy
                                 ? null
                                 : () async {
+                                    if (!requireSession(context)) return;
                                     final error = await vm.toggleFollow();
                                     if (error != null && context.mounted)
                                       showSnack(context, error);

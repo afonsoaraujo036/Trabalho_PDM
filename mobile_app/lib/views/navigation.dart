@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../viewmodels/auth_viewmodel.dart';
 
 import '../models/interaction.dart';
 import '../models/recipe.dart';
@@ -10,8 +13,21 @@ import 'recipe/recipe_detail_screen.dart';
 import 'recipe/recipe_form_screen.dart';
 import 'stats/stats_screen.dart';
 
-Future<T?> _push<T>(BuildContext context, Widget screen) =>
-    Navigator.of(context).push<T>(MaterialPageRoute<T>(builder: (_) => screen));
+bool requireSession(BuildContext context) {
+  final auth = context.read<AuthViewModel>();
+  if (auth.status == AuthStatus.loggedIn && auth.me != null) return true;
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    content: const Text('Entra na tua conta para usar esta funcionalidade.'),
+    action: SnackBarAction(label: 'Entrar', onPressed: auth.logout),
+  ));
+  return false;
+}
+
+Future<T?> _push<T>(BuildContext context, Widget screen) async {
+  if (screen is! RecipeDetailScreen && screen is! ProfileScreen &&
+      !requireSession(context)) return null;
+  return Navigator.of(context).push<T>(MaterialPageRoute<T>(builder: (_) => screen));
+}
 
 Future<void> openRecipe(BuildContext context, int id) =>
     _push(context, RecipeDetailScreen(recipeId: id));

@@ -1,5 +1,15 @@
 # Testes
 
+## Estado após simplificação para os requisitos obrigatórios
+
+O código foi restaurado ao commit `1468e34` publicado em `Trabalho_PDM`, reaplicando acesso visitante e proteção das ações privadas. Foram também corrigidos a paginação de utilizadores (botão para carregar páginas de 20), o carregamento de todas as receitas de favoritos (pedidos sequenciais de até 50 IDs) e a explicação do dashboard como atividade registada no período, não totais atuais.
+
+Foram adicionados testes de sessão visitante, bloqueio de mensagens sem login e `pagination_viewmodels_test.dart`: páginas adicionais de utilizadores, duplicados, repetição após falha, respostas atrasadas, favoritos com 0/50/51/101 receitas e receitas apagadas. **Ainda não foram executados nesta versão.** As contagens e validações abaixo descrevem a base anterior, não uma nova execução após estas alterações.
+
+Não foram executados builds, analyzer ou testes após a restauração para evitar nova pressão de RAM. A validação no telefone continua pendente. As notificações mantidas são as existentes dentro da app, sem push ou notificações locais de sistema. Offline, rascunhos, adaptação de imagem e outbox não fazem parte desta versão.
+
+Os containers foram parados, sem apagar volumes. Antes do próximo arranque, verificar se as bases existentes receberam migrações `0002_*` durante a versão entretanto retirada: não apagar dados nem reverter migrações automaticamente.
+
 ## Backend (pytest, SQLite em memória) — 104 testes
 
 ```powershell

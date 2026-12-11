@@ -29,8 +29,25 @@ class _HomeShellState extends State<HomeShell> {
 
   @override
   Widget build(BuildContext context) {
+    final auth = context.watch<AuthViewModel>();
+    if (auth.status == AuthStatus.guest) {
+      return Scaffold(
+        body: IndexedStack(
+          index: _index,
+          children: const [FeedScreen(), SearchScreen()],
+        ),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _index,
+          onDestinationSelected: (i) => setState(() => _index = i),
+          destinations: const [
+            NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Início'),
+            NavigationDestination(icon: Icon(Icons.search), label: 'Procurar'),
+          ],
+        ),
+      );
+    }
     final unread = context.watch<NotificationsViewModel>().unread;
-    final myId = context.read<AuthViewModel>().me!.id;
+    final myId = auth.me!.id;
     return Scaffold(
       body: IndexedStack(
         index: _index,

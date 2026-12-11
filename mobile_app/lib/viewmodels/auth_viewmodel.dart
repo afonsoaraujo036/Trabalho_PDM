@@ -4,7 +4,7 @@ import '../models/user.dart';
 import '../services/backend.dart';
 import 'base.dart';
 
-enum AuthStatus { unknown, loggedOut, loggedIn, offline }
+enum AuthStatus { unknown, loggedOut, loggedIn, offline, guest }
 
 class AuthViewModel extends BaseViewModel {
   AuthViewModel(this._api, this._users, this._storage) {
@@ -31,6 +31,15 @@ class AuthViewModel extends BaseViewModel {
     }
     _api.token = token;
     await _loadMe();
+  }
+
+  void browseAsGuest() {
+    if (busy) return;
+    _dropSession();
+    error = null;
+    notice = null;
+    status = AuthStatus.guest;
+    notifyListeners();
   }
 
   Future<void> retry() async {

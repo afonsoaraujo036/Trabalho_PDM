@@ -13,7 +13,7 @@ class RecipeDetailViewModel extends BaseViewModel {
   final int recipeId;
   final RecipeApi _recipes;
   final InteractionApi _interactions;
-  final int myId;
+  final int? myId;
 
   Recipe? recipe;
   bool loadingRecipe = true;

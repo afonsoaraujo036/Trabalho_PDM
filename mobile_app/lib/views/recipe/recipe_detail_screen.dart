@@ -22,7 +22,7 @@ class RecipeDetailScreen extends StatelessWidget {
           recipeId,
           c.read<RecipeApi>(),
           c.read<InteractionApi>(),
-          c.read<AuthViewModel>().me!.id,
+          c.read<AuthViewModel>().me?.id,
         )..load(),
         child: const _DetailView(),
       );
@@ -199,11 +199,13 @@ class _Interactions extends StatelessWidget {
 
   Future<void> _run(
       BuildContext context, Future<String?> Function() action) async {
+    if (!requireSession(context)) return;
     final error = await action();
     if (error != null && context.mounted) showSnack(context, error);
   }
 
   Future<void> _favorite(BuildContext context) async {
+    if (!requireSession(context)) return;
     List<Collection> collections;
     try {
       collections = await vm.fetchCollections();
@@ -259,6 +261,7 @@ class _Interactions extends StatelessWidget {
   }
 
   Future<void> _share(BuildContext context) async {
+    if (!requireSession(context)) return;
     final username = await promptText(context,
         title: 'Partilhar com…',
         label: 'Nome de utilizador',
@@ -355,6 +358,7 @@ class _CommentsState extends State<_Comments> {
   }
 
   Future<void> _send() async {
+    if (!requireSession(context)) return;
     final text = _controller.text.trim();
     if (text.isEmpty || _sending) return;
     setState(() => _sending = true);
