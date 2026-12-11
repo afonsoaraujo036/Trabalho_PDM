@@ -38,10 +38,19 @@ class _HomeShellState extends State<HomeShell> {
         ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _index,
-          onDestinationSelected: (i) => setState(() => _index = i),
+          onDestinationSelected: (i) {
+            // «Entrar» sai do modo visitante para o ecrã de login.
+            if (i == 2) {
+              auth.logout();
+              return;
+            }
+            setState(() => _index = i);
+          },
           destinations: const [
             NavigationDestination(icon: Icon(Icons.home_outlined), label: 'Início'),
             NavigationDestination(icon: Icon(Icons.search), label: 'Procurar'),
+            NavigationDestination(
+                icon: Icon(Icons.login), label: 'Entrar'),
           ],
         ),
       );

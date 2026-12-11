@@ -82,11 +82,11 @@ void main() {
       ))),
     ));
     await tester.tap(find.text('Abrir mensagens'));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.text('Entra na tua conta para usar esta funcionalidade.'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.tap(find.text('Entrar'));
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(auth.status, AuthStatus.loggedOut);
   });
 

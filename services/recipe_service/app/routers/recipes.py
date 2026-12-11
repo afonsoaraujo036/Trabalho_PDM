@@ -18,8 +18,8 @@ from ..database import get_db
 from ..images import MEDIA_TYPES, delete_image, detect_extension, resolve_image, save_image
 from ..models import Category, Recipe, ViewLog, utcnow
 from ..schemas import (
-    CategoryOut, IngredientOut, RecipeDetail, RecipeIn, RecipeSummary, RecipeUpdate, StepOut,
-    ViewResult,
+    CategoryOut, Difficulty, IngredientOut, RecipeDetail, RecipeIn, RecipeSummary, RecipeUpdate,
+    StepOut, ViewResult,
 )
 
 router = APIRouter(tags=["recipes"])
@@ -146,6 +146,7 @@ def list_recipes(
     q: str = Query(default="", max_length=100, description="Texto: título, descrição ou ingredientes"),
     ingredient: str = Query(default="", max_length=80),
     category: str | None = Query(default=None, max_length=40, description="slug"),
+    difficulty: Difficulty | None = Query(default=None, description="Nível de dificuldade"),
     author_id: int | None = None,
     ids: str | None = Query(default=None, max_length=400, description="ids separados por vírgula (máx. 50)"),
     sort: SortKey = "popular",
@@ -169,6 +170,8 @@ def list_recipes(
         stmt = stmt.where(Recipe.ingredients_text.like(_like_pattern(ingredient.strip()), escape="\\"))
     if category:
         stmt = stmt.join(Category, Recipe.category_id == Category.id).where(Category.slug == category)
+    if difficulty:
+        stmt = stmt.where(Recipe.difficulty == difficulty)
     if author_id is not None:
         stmt = stmt.where(Recipe.author_id == author_id)
     if ids is not None:

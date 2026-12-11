@@ -35,6 +35,7 @@ class BatchRecipeApi extends RecipeApi {
     String q = '',
     String ingredient = '',
     String? category,
+    String? difficulty,
     String sort = 'popular',
     bool personalized = false,
     List<int>? ids,

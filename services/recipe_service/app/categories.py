@@ -14,6 +14,13 @@ INITIAL_CATEGORIES = [
     ("sobremesas", "Sobremesas"),
     ("pequenos-almocos", "Pequenos-almoços"),
     ("bebidas", "Bebidas"),
+    ("portuguesa", "Portuguesa"),
+    ("italiana", "Italiana"),
+    ("asiatica", "Asiática"),
+    ("mexicana", "Mexicana"),
+    ("indiana", "Indiana"),
+    ("brasileira", "Brasileira"),
+    ("mediterranica", "Mediterrânica"),
 ]
 
 

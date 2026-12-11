@@ -14,6 +14,12 @@ const _sortLabels = <String, String>{
   'views': 'Mais vistas',
 };
 
+const _difficulties = <String, String>{
+  'facil': 'Fácil',
+  'media': 'Média',
+  'dificil': 'Difícil',
+};
+
 class FeedScreen extends StatelessWidget {
   const FeedScreen({super.key});
 
@@ -122,6 +128,26 @@ class _Filters extends StatelessWidget {
               ],
             ),
           ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Row(
+            children: [
+              Icon(Icons.signal_cellular_alt,
+                  size: 16, color: Colors.grey.shade600),
+              const SizedBox(width: 6),
+              for (final entry in _difficulties.entries) ...[
+                ChoiceChip(
+                  label: Text(entry.value),
+                  selected: vm.difficulty == entry.key,
+                  onSelected: (_) => vm.setDifficulty(
+                      vm.difficulty == entry.key ? null : entry.key),
+                ),
+                const SizedBox(width: 8),
+              ],
+            ],
+          ),
+        ),
       ],
     );
   }

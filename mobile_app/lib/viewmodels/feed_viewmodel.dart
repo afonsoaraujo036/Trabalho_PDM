@@ -9,6 +9,7 @@ class FeedViewModel extends BaseViewModel {
 
   List<Category> categories = [];
   String? category;
+  String? difficulty;
   String sort = 'popular';
   bool personalized = false;
 
@@ -44,7 +45,10 @@ class FeedViewModel extends BaseViewModel {
     notifyListeners();
     try {
       final page = await _recipes.list(
-          category: category, sort: sort, personalized: personalized);
+          category: category,
+          difficulty: difficulty,
+          sort: sort,
+          personalized: personalized);
       if (gen != _generation) return;
       items = page.items;
       total = page.total;
@@ -65,6 +69,7 @@ class FeedViewModel extends BaseViewModel {
     try {
       final page = await _recipes.list(
           category: category,
+          difficulty: difficulty,
           sort: sort,
           personalized: personalized,
           offset: items.length);
@@ -88,6 +93,12 @@ class FeedViewModel extends BaseViewModel {
   void setCategory(String? slug) {
     if (slug == category) return;
     category = slug;
+    _changed();
+  }
+
+  void setDifficulty(String? value) {
+    if (value == difficulty) return;
+    difficulty = value;
     _changed();
   }
 

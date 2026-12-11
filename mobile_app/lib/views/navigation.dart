@@ -17,6 +17,7 @@ bool requireSession(BuildContext context) {
   final auth = context.read<AuthViewModel>();
   if (auth.status == AuthStatus.loggedIn && auth.me != null) return true;
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+    duration: const Duration(seconds: 4),
     content: const Text('Entra na tua conta para usar esta funcionalidade.'),
     action: SnackBarAction(label: 'Entrar', onPressed: auth.logout),
   ));

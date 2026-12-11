@@ -87,7 +87,27 @@ class _DetailView extends StatelessWidget {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.only(bottom: 32),
         children: [
-          RecipeImage(imageUrl: recipe.imageUrl, height: 240),
+          Stack(
+            children: [
+              RecipeImage(imageUrl: recipe.imageUrl, height: 280),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.transparent,
+                          Colors.black.withValues(alpha: 0.25),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Column(
@@ -137,8 +157,14 @@ class _DetailView extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(recipe.description),
                 ],
-                const SizedBox(height: 8),
-                _Interactions(vm: vm),
+                const SizedBox(height: 12),
+                Card(
+                  margin: EdgeInsets.zero,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: _Interactions(vm: vm),
+                  ),
+                ),
                 const SectionTitle('Ingredientes'),
                 for (final i in recipe.ingredients)
                   Padding(

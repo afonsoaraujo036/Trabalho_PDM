@@ -5,7 +5,24 @@ def test_categories_public_and_ordered(client):
     r = client.get("/categories")
     assert r.status_code == 200
     slugs = [c["slug"] for c in r.json()]
-    assert slugs[0] == "entradas" and "sobremesas" in slugs and len(slugs) == 9
+    assert slugs[0] == "entradas" and "sobremesas" in slugs and len(slugs) == 16
+    assert "italiana" in slugs and "mediterranica" in slugs
+
+
+def test_filter_by_difficulty(client):
+    easy = create(client, 1, title="Tosta")["id"]
+    hard = create(client, 1, title="Soufflé", difficulty="dificil")["id"]
+    create(client, 1, title="Arroz", difficulty="media")
+
+    r = client.get("/recipes", params={"difficulty": "facil"})
+    assert r.status_code == 200
+    assert [x["id"] for x in r.json()] == [easy]
+    assert hard not in [x["id"] for x in r.json()]
+
+    r = client.get("/recipes", params={"difficulty": "dificil"})
+    assert [x["id"] for x in r.json()] == [hard]
+
+    assert client.get("/recipes", params={"difficulty": "impossivel"}).status_code == 422
 
 
 def test_create_requires_auth(client):

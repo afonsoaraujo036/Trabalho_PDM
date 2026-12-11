@@ -104,14 +104,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Icon(Icons.restaurant_menu,
-                        size: 64, color: Theme.of(context).colorScheme.primary),
-                    const SizedBox(height: 8),
-                    Text('Tastelume',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.headlineLarge),
-                    const Text('Partilha as tuas receitas',
-                        textAlign: TextAlign.center),
+                    const _BrandHeader(),
                     const SizedBox(height: 24),
                     if (auth.notice != null)
                       InlineNotice(message: auth.notice!),
@@ -120,7 +113,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         controller: _username,
                         decoration: const InputDecoration(
                             labelText: 'Nome de utilizador',
-                            border: OutlineInputBorder()),
+                            ),
                         validator: (v) => RegExp(r'^[A-Za-z0-9_]{3,30}$')
                                 .hasMatch((v ?? '').trim())
                             ? null
@@ -131,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         controller: _email,
                         keyboardType: TextInputType.emailAddress,
                         decoration: const InputDecoration(
-                            labelText: 'Email', border: OutlineInputBorder()),
+                            labelText: 'Email'),
                         validator: (v) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$')
                                 .hasMatch((v ?? '').trim())
                             ? null
@@ -142,7 +135,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         controller: _identifier,
                         decoration: const InputDecoration(
                             labelText: 'Utilizador ou email',
-                            border: OutlineInputBorder()),
+                            ),
                         validator: (v) =>
                             (v ?? '').trim().isEmpty ? 'Obrigatório' : null,
                       ),
@@ -152,7 +145,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       obscureText: _obscure,
                       decoration: InputDecoration(
                         labelText: 'Password',
-                        border: const OutlineInputBorder(),
+
                         suffixIcon: IconButton(
                           icon: Icon(_obscure
                               ? Icons.visibility
@@ -185,7 +178,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               child: CircularProgressIndicator(strokeWidth: 2))
                           : Text(_register ? 'Criar conta' : 'Entrar'),
                     ),
-                    TextButton(
+                    const SizedBox(height: 8),
+                    OutlinedButton(
                       onPressed: auth.busy ? null : auth.browseAsGuest,
                       child: const Text('Continuar como visitante'),
                     ),
@@ -200,6 +194,48 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Cabeçalho de marca do ecrã de entrada: gradiente quente, ícone e tagline.
+class _BrandHeader extends StatelessWidget {
+  const _BrandHeader();
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 32),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [scheme.primary, scheme.tertiary],
+        ),
+        borderRadius: BorderRadius.circular(24),
+      ),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: const BoxDecoration(
+                color: Colors.white24, shape: BoxShape.circle),
+            child: const Icon(Icons.restaurant_menu,
+                size: 48, color: Colors.white),
+          ),
+          const SizedBox(height: 12),
+          const Text('Tastelume',
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 30,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5)),
+          const SizedBox(height: 4),
+          const Text('Partilha as tuas receitas',
+              style: TextStyle(color: Colors.white70, fontSize: 15)),
+        ],
       ),
     );
   }
