@@ -1,6 +1,6 @@
 # Tastelume
 
-Rede social de receitas culinárias — trabalho académico de desenvolvimento de aplicações móveis.
+Rede social de receitas culinárias — trabalho de desenvolvimento de aplicações móveis.
 Flutter (MVVM + Provider) + 4 microserviços FastAPI, cada um com a sua base de dados PostgreSQL, orquestrados com Docker Compose.
 
 ## Funcionalidades principais
