@@ -82,7 +82,7 @@ def main() -> None:
         _, recipes = api.call("GET", f"{api.recipes}/recipes?limit=50")
         check(len(recipes) == len(seed.RECIPES), "seed idempotente: nº de receitas = nº definido")
         _, users = api.call("GET", f"{api.users}/users?limit=50")
-        check(len([u for u in users if u["username"] in {x[0] for x in seed.USERS}]) == len(seed.USERS), "5 utilizadores de demonstração, sem duplicados")
+        check(len([u for u in users if u["username"] in {x[0] for x in seed.USERS}]) == len(seed.USERS), f"{len(seed.USERS)} utilizadores de demonstração, sem duplicados")
         check(all(r["image_url"] for r in recipes), "todas as receitas têm imagem")
         check(any(r["like_count"] > 0 and r["comment_count"] > 0 and r["rating_avg"] for r in recipes), "contadores chegaram ao Recipe Service")
         check(sorted(recipes, key=lambda r: -(r["view_count"] + 3 * r["like_count"]))[0]["id"] != 0, "feed popular devolve dados")

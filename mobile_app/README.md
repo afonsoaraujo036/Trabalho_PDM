@@ -50,7 +50,7 @@ Muda-se na app (ícone de servidor no ecrã de entrada; fica guardado) ou ao arr
 
 ## Dados de demonstração
 
-Com o backend a correr: `python scripts/seed.py` (na raiz). Cria 5 utilizadores, 13 receitas com fotografia, gostos, avaliações, comentários, seguidores, uma lista de favoritos, uma partilha e mensagens. Todas as contas usam a password `Tastelume123` (ex.: `ana_cozinha`).
+Com o backend a correr: `python scripts/seed.py` (na raiz). Cria 10 utilizadores, 41 receitas com fotografia, gostos, avaliações, comentários, seguidores, listas de favoritos, partilhas e mensagens. Todas as contas usam a password `Tastelume123` (ex.: `ana_cozinha`).
 
 ## Estrutura
 
@@ -67,7 +67,7 @@ test/                            # testes unitários
 
 ## Funcionalidades
 
-Registo/login (JWT em armazenamento seguro) · feed com categorias, ordenação, «Para ti» (personalizado) e paginação · pesquisa de receitas (texto/ingrediente) e utilizadores · detalhe com gostos, avaliação, comentários (editar/apagar), favoritos, partilha e receitas relacionadas · **criar/editar receita com fotografia da câmara** (ou galeria) · perfis, seguir/deixar de seguir · notificações com emblema · estatísticas (totais, gráfico diário, top de receitas) · mensagens (conversas e receitas partilhadas).
+Registo/login (JWT em armazenamento seguro) · feed com categorias, ordenação, «Para ti» (personalizado) e paginação · pesquisa de receitas (título ou só ingredientes) e de utilizadores · detalhe com gostos, avaliação, comentários (editar/apagar), favoritos, partilha e receitas relacionadas · **criar/editar receita com fotografia da câmara** (ou galeria) · perfis, seguir/deixar de seguir · notificações com emblema · estatísticas (totais, gráfico diário, top de receitas) · mensagens (conversas e receitas partilhadas).
 
 ## Degradação graciosa
 

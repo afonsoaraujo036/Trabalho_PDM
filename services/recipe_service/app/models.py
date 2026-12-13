@@ -40,7 +40,7 @@ class Recipe(Base):
     difficulty: Mapped[str] = mapped_column(String(10), nullable=False)
     image_path: Mapped[str | None] = mapped_column(String(80), nullable=True)
 
-    # Contadores desnormalizados (ver docs/architecture.md).
+    # Contadores desnormalizados, mantidos pelo Interaction Service como totais absolutos.
     view_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     like_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     comment_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)

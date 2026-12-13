@@ -7,7 +7,7 @@ EventType = Literal["follow", "like", "comment", "rating", "share", "message", "
 
 
 class EventIn(BaseModel):
-    """Payload de POST /internal/events (ver docs/architecture.md)."""
+    """Payload de POST /internal/events (enviado pelos outros serviços, fire-and-forget)."""
 
     event_type: EventType
     actor_id: int | None = Field(default=None, ge=1)

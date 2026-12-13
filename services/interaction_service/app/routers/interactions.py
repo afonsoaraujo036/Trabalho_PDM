@@ -38,7 +38,7 @@ def rating_summary(db: Session, recipe_id: int, user_id: int | None = None) -> R
 
 
 def counters(db: Session, recipe_id: int) -> dict:
-    """Totais absolutos para o Recipe Service (ver docs/architecture.md)."""
+    """Totais absolutos para o Recipe Service (enviar o mesmo valor duas vezes é inócuo)."""
     rating = rating_summary(db, recipe_id)
     return {
         "like_count": db.scalar(select(func.count()).where(Like.recipe_id == recipe_id)) or 0,
