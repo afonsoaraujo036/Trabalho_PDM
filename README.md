@@ -1,6 +1,6 @@
 # Tastelume
 
-Rede social de receitas culinárias — trabalho académico de desenvolvimento de aplicações móveis.
+Rede social de receitas culinárias — trabalho de desenvolvimento de aplicações móveis.
 Flutter (MVVM + Provider) + 4 microserviços FastAPI, cada um com a sua base de dados PostgreSQL, orquestrados com Docker Compose.
 
 ## Funcionalidades principais
@@ -82,7 +82,7 @@ adb reverse tcp:8003 tcp:8003
 adb reverse tcp:8004 tcp:8004
 ```
 
-O encaminhamento perde-se ao desligar o cabo. Se o telemóvel bloquear a instalação por USB (p. ex. MIUI sem conta Mi), instalar o APK manualmente:
+O encaminhamento perde-se ao desligar o cabo. Se o telemóvel bloquear a instalação por USB, instalar o APK manualmente:
 
 ```bash
 flutter build apk --debug
