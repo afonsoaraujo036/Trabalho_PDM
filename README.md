@@ -25,7 +25,6 @@ Flutter (MVVM + Provider) + 4 microserviços FastAPI, cada um com a sua base de 
 | **Seed de dados** (`scripts/seed.py`) | ✅ Idempotente, só biblioteca padrão do Python: 10 utilizadores, 41 receitas |
 | **Teste ponta-a-ponta** (`scripts/e2e_local.py`) | ✅ 19 verificações, incluindo desligar serviços |
 | **Docker Compose** | ✅ 8 containers healthy com PostgreSQL reais |
-| Relatório e guião do vídeo | 📝 Rascunhos em `docs/` |
 
 ## Arrancar tudo
 
@@ -93,7 +92,7 @@ adb push build/app/outputs/flutter-apk/app-debug.apk /sdcard/Download/tastelume.
 
 ## Testes
 
-Ver [docs/testes.md](docs/testes.md). Resumo: `python -m pytest -q` em cada pasta de `services/`; `python scripts/e2e_local.py` (sem Docker); `flutter test` em `mobile_app/`.
+`python -m pytest -q` em cada pasta de `services/` (testes unitários com SQLite em memória); `python scripts/e2e_local.py` (ponta-a-ponta, sem Docker); `flutter test` em `mobile_app/`.
 
 ## Estrutura
 
@@ -108,11 +107,6 @@ tastelume/
 ├── scripts/
 │   ├── seed.py                 # dados de demonstração
 │   └── e2e_local.py            # teste ponta-a-ponta sem Docker
-├── docs/
-│   ├── architecture.md
-│   ├── testes.md
-│   ├── guiao-demo.md
-│   └── relatorio.md
 ├── docker-compose.yml
 └── .env.example
 ```
