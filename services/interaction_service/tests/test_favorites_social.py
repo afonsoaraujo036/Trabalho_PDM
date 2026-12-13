@@ -82,6 +82,11 @@ def test_share_flow(client, world):
     assert client.get("/shares/received", headers=auth(2)).json() == []
     assert client.get("/shares/received").status_code == 401
 
+    # A partilha abre uma conversa visível para os dois lados.
+    for uid in (2, 3):
+        convs = client.get("/messages/conversations", headers=auth(uid)).json()
+        assert len(convs) == 1 and convs[0]["last_message"]["text"] == 'Partilhou a receita «Bolo de chocolate».'
+
     ev = world.events()[-1]
     assert (ev["event_type"], ev["actor_id"], ev["recipe_id"], ev["recipe_owner_id"], ev["target_user_id"]) == ("share", 2, 10, 1, 3)
 

@@ -7,7 +7,7 @@ from fastapi import (
     UploadFile, status,
 )
 from fastapi.responses import FileResponse
-from sqlalchemy import case, delete, func, or_, select, update
+from sqlalchemy import case, delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -143,7 +143,7 @@ def list_categories(db: Session = Depends(get_db)):
 @router.get("/recipes", response_model=list[RecipeSummary])
 def list_recipes(
     response: Response,
-    q: str = Query(default="", max_length=100, description="Texto: título, descrição ou ingredientes"),
+    q: str = Query(default="", max_length=100, description="Texto do título"),
     ingredient: str = Query(default="", max_length=80),
     category: str | None = Query(default=None, max_length=40, description="slug"),
     difficulty: Difficulty | None = Query(default=None, description="Nível de dificuldade"),
@@ -158,14 +158,7 @@ def list_recipes(
 ):
     stmt = select(Recipe)
     if q.strip():
-        pat = _like_pattern(q.strip())
-        stmt = stmt.where(
-            or_(
-                func.lower(Recipe.title).like(pat, escape="\\"),
-                func.lower(Recipe.description).like(pat, escape="\\"),
-                Recipe.ingredients_text.like(pat, escape="\\"),
-            )
-        )
+        stmt = stmt.where(func.lower(Recipe.title).like(_like_pattern(q.strip()), escape="\\"))
     if ingredient.strip():
         stmt = stmt.where(Recipe.ingredients_text.like(_like_pattern(ingredient.strip()), escape="\\"))
     if category:

@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../../core/format.dart';
 import '../../models/interaction.dart';
-import '../../models/recipe.dart';
 import '../../services/backend.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../../viewmodels/recipe_detail_viewmodel.dart';
@@ -288,15 +287,12 @@ class _Interactions extends StatelessWidget {
 
   Future<void> _share(BuildContext context) async {
     if (!requireSession(context)) return;
-    final username = await promptText(context,
-        title: 'Partilhar com…',
-        label: 'Nome de utilizador',
-        maxLength: 30,
-        action: 'Enviar');
-    if (username == null) return;
-    final error = await vm.share(username);
+    final picked = await UserSearchDialog.show(context);
+    if (picked == null || !context.mounted) return;
+    final error = await vm.share(picked.username);
     if (context.mounted)
-      showSnack(context, error ?? 'Receita partilhada com $username.');
+      showSnack(
+          context, error ?? 'Receita partilhada com ${picked.username}.');
   }
 
   @override

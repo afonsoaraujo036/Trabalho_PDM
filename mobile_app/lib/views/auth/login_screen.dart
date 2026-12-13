@@ -207,7 +207,7 @@ class _BrandHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 32),
+      padding: const EdgeInsets.symmetric(vertical: 56),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
@@ -219,22 +219,22 @@ class _BrandHeader extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(22),
             decoration: const BoxDecoration(
                 color: Colors.white24, shape: BoxShape.circle),
             child: const Icon(Icons.restaurant_menu,
-                size: 48, color: Colors.white),
+                size: 64, color: Colors.white),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           const Text('Tastelume',
               style: TextStyle(
                   color: Colors.white,
-                  fontSize: 30,
+                  fontSize: 38,
                   fontWeight: FontWeight.w800,
                   letterSpacing: -0.5)),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           const Text('Partilha as tuas receitas',
-              style: TextStyle(color: Colors.white70, fontSize: 15)),
+              style: TextStyle(color: Colors.white70, fontSize: 17)),
         ],
       ),
     );

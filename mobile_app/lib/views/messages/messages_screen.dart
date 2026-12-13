@@ -22,38 +22,15 @@ class _MessagesView extends StatelessWidget {
   const _MessagesView();
 
   Future<void> _newChat(BuildContext context, MessagesViewModel vm) async {
-    final users = context.read<UsersApi>();
     final myId = context.read<AuthViewModel>().me!.id;
-    final username = await promptText(context,
-        title: 'Nova conversa',
-        label: 'Nome de utilizador',
-        maxLength: 30,
-        action: 'Abrir');
-    if (username == null) return;
-    try {
-      final found = await users.search(username.replaceFirst('@', ''));
-      final match = found
-          .where((u) =>
-              u.username.toLowerCase() ==
-              username.replaceFirst('@', '').toLowerCase())
-          .toList();
-      if (!context.mounted) return;
-      if (match.isEmpty) {
-        showSnack(context, 'Utilizador «$username» não encontrado.');
-      } else if (match.first.id == myId) {
-        showSnack(context, 'Não podes enviar mensagens a ti próprio.');
-      } else {
-        await openChat(context, match.first.id, match.first.username);
-        vm.load();
-      }
-    } catch (e) {
-      if (context.mounted)
-        showSnack(
-            context,
-            e is Exception
-                ? e.toString()
-                : 'Não foi possível procurar o utilizador.');
+    final picked = await UserSearchDialog.show(context);
+    if (picked == null || !context.mounted) return;
+    if (picked.id == myId) {
+      showSnack(context, 'Não podes enviar mensagens a ti próprio.');
+      return;
     }
+    await openChat(context, picked.id, picked.username);
+    if (context.mounted) vm.load();
   }
 
   @override

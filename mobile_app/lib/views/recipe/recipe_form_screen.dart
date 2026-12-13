@@ -445,11 +445,11 @@ class _PhotoPicker extends StatelessWidget {
     } else {
       content = Container(
         height: 200,
-        color: Colors.orange.shade50,
+        color: Colors.green.shade50,
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.add_a_photo, size: 40, color: Colors.orange.shade300),
+            Icon(Icons.add_a_photo, size: 40, color: Colors.green.shade300),
             const SizedBox(height: 8),
             const Text('Tirar ou escolher uma fotografia'),
           ],

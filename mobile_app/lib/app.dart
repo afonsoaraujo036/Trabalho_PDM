@@ -58,22 +58,22 @@ class TastelumeApp extends StatelessWidget {
   }
 }
 
-/// Tema global da app: paleta quente "food", cards e campos arredondados.
+/// Tema global da app: paleta fresca verde/lima, cards e campos arredondados.
 ThemeData _theme() {
   final scheme = ColorScheme.fromSeed(
-    seedColor: const Color(0xFFC64A1E), // terracota
-    primary: const Color(0xFFC64A1E),
-    secondary: const Color(0xFF2F6B4F), // verde-erva
-    tertiary: const Color(0xFFB8860B), // mostarda
-    surface: const Color(0xFFFFFDF9),
+    seedColor: const Color(0xFF3E8E52), // verde-erva fresco
+    primary: const Color(0xFF3E8E52),
+    secondary: const Color(0xFF9DBE3F), // lima
+    tertiary: const Color(0xFFE0A82E), // dourado suave
+    surface: const Color(0xFFFBFDF6),
   );
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: const Color(0xFFFAF5EE),
+    scaffoldBackgroundColor: const Color(0xFFF3F7EC),
     appBarTheme: AppBarTheme(
       centerTitle: false,
-      backgroundColor: const Color(0xFFFAF5EE),
+      backgroundColor: const Color(0xFFF3F7EC),
       titleTextStyle: TextStyle(
         color: scheme.onSurface,
         fontSize: 22,
@@ -83,7 +83,7 @@ ThemeData _theme() {
     ),
     cardTheme: CardThemeData(
       elevation: 1.5,
-      shadowColor: Colors.brown.withValues(alpha: 0.15),
+      shadowColor: scheme.primary.withValues(alpha: 0.15),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
     chipTheme: ChipThemeData(

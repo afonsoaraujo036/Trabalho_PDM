@@ -21,7 +21,7 @@ Trabalho académico de PDM (Programação de Dispositivos Móveis): app **Flutte
 
 ### App (`mobile_app/lib/`)
 
-- `app.dart` — dependências, **tema global** (`_theme()`: terracota, cards e campos arredondados) e `AuthGate`.
+- `app.dart` — dependências, **tema global** (`_theme()`: verde-erva + lima + dourado, cards e campos arredondados) e `AuthGate`.
 - `core/config.dart` — anfitrião do backend (guardado em `shared_preferences`).
 - `services/backend.dart` — clientes das 4 APIs (`RecipeApi.list` aceita `category`, `difficulty`, `sort`, `personalized`, `q`, `ingredient`, `ids`).
 - `viewmodels/` — um por ecrã (feed, search, favorites, profile, recipe_detail, stats, notifications, messages, auth, create_recipe).
@@ -34,8 +34,10 @@ Trabalho académico de PDM (Programação de Dispositivos Móveis): app **Flutte
 - **«Para ti»**: com sessão, as receitas das categorias dos interesses aparecem primeiro; depois por popularidade (`views + 3·likes + 4·comentários + 2·nº avaliações × média`). Os interesses são escolhidos por chips de categoria em `edit_profile_screen.dart` e gravados como **nomes** de categoria (o backend compara nome e slug normalizados).
 - **16 categorias**: 9 originais + portuguesa, italiana, asiática, mexicana, indiana, brasileira, mediterrânica.
 - **Filtro de dificuldade** (`facil`/`media`/`dificil`) no backend (`GET /recipes?difficulty=`) e chips no feed.
-- **Pesquisa**: «Receitas» procura em título, descrição e ingredientes; «Só ingredientes» só nos ingredientes. Texto tratado como um único bloco (não suporta vários ingredientes).
+- **Pesquisa**: «Receitas» procura só no título; «Só ingredientes» só nos ingredientes. Texto tratado como um único bloco (não suporta vários ingredientes).
 - Pesquisa de utilizadores paginada (20 de cada vez, «Carregar mais»); favoritos carregados em blocos de 50 (sem limite).
+- Partilhar uma receita cria também uma `DirectMessage` («Partilhou a receita «X».»), por isso a conversa aparece ao remetente e ao destinatário.
+- «Nova conversa» e «Partilhar» abrem `UserSearchDialog` (em `views/common/widgets.dart`): pesquisa de utilizadores com resultados ao vivo (já não exige o nome exato).
 - Dashboard «Atividade no período»: ações registadas no período (não totais atuais).
 - Notificações só dentro da app (polling de 30 s); sem push.
 

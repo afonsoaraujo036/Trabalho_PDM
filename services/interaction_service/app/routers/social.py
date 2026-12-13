@@ -27,6 +27,9 @@ def share_recipe(
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Não podes partilhar contigo próprio.")
     share = RecipeShare(sender_id=user.id, recipient_id=recipient["id"], recipe_id=recipe_id)
     db.add(share)
+    # Garante que a partilha abre uma conversa visível para os dois lados.
+    db.add(DirectMessage(sender_id=user.id, recipient_id=recipient["id"],
+                         text=f'Partilhou a receita «{recipe["title"]}».'))
     db.commit()
     background.add_task(clients.emit_event, "share", user.id, recipe_id, recipe["author_id"], recipient["id"])
     return ShareOut(

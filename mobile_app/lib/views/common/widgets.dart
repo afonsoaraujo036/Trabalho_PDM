@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/config.dart';
+import '../../models/user.dart';
+import '../../services/backend.dart';
+import '../../viewmodels/base.dart';
 
 void showSnack(BuildContext context, String message) {
   ScaffoldMessenger.of(context)
@@ -107,9 +112,9 @@ class RecipeImage extends StatelessWidget {
     final placeholder = Container(
       height: height,
       width: width ?? double.infinity,
-      color: Colors.orange.shade50,
+      color: Colors.green.shade50,
       child: Icon(Icons.restaurant,
-          size: height / 3, color: Colors.orange.shade200),
+          size: height / 3, color: Colors.green.shade200),
     );
     if (url == null) return placeholder;
     return Image.network(
@@ -166,11 +171,11 @@ class Avatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CircleAvatar(
         radius: radius,
-        backgroundColor: Colors.orange.shade100,
+        backgroundColor: Colors.lightGreen.shade100,
         child: Text(
           name.isEmpty ? '?' : name.characters.first.toUpperCase(),
           style: TextStyle(
-              color: Colors.orange.shade900,
+              color: Colors.green.shade900,
               fontWeight: FontWeight.bold,
               fontSize: radius * 0.9),
         ),
@@ -247,6 +252,122 @@ Future<String?> promptText(
       ],
     ),
   );
+}
+
+/// Diálogo de pesquisa de utilizadores; devolve o escolhido (ou `null` se cancelado).
+class UserSearchDialog extends StatefulWidget {
+  const UserSearchDialog({super.key});
+
+  static Future<UserProfile?> show(BuildContext context) =>
+      showDialog<UserProfile>(
+          context: context, builder: (_) => const UserSearchDialog());
+
+  @override
+  State<UserSearchDialog> createState() => _UserSearchDialogState();
+}
+
+class _UserSearchDialogState extends State<UserSearchDialog> {
+  Timer? _debounce;
+  List<UserProfile> _results = [];
+  bool _loading = false;
+  String? _error;
+  int _generation = 0;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _search(String text) async {
+    final q = text.trim().replaceFirst('@', '');
+    final gen = ++_generation;
+    if (q.isEmpty) {
+      setState(() {
+        _results = [];
+        _error = null;
+        _loading = false;
+      });
+      return;
+    }
+    setState(() => _loading = true);
+    try {
+      final found = await context.read<UsersApi>().search(q);
+      if (gen != _generation || !mounted) return;
+      setState(() {
+        _results = found;
+        _error = null;
+        _loading = false;
+      });
+    } catch (e) {
+      if (gen != _generation || !mounted) return;
+      setState(() {
+        _results = [];
+        _error = errorText(e);
+        _loading = false;
+      });
+    }
+  }
+
+  void _onChanged(String text) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 350), () => _search(text));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Procurar utilizador'),
+      content: SizedBox(
+        width: double.maxFinite,
+        height: 320,
+        child: Column(
+          children: [
+            TextField(
+              autofocus: true,
+              maxLength: 30,
+              onChanged: _onChanged,
+              decoration: const InputDecoration(
+                labelText: 'Nome de utilizador',
+                prefixIcon: Icon(Icons.search),
+                counterText: '',
+              ),
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              child: _loading
+                  ? const Center(child: CircularProgressIndicator())
+                  : _error != null
+                      ? Center(child: Text(_error!))
+                      : _results.isEmpty
+                          ? const Center(
+                              child: Text('Escreve para procurar pessoas.'))
+                          : ListView(
+                              children: [
+                                for (final u in _results)
+                                  ListTile(
+                                    leading: Avatar(name: u.username),
+                                    title: Text(u.username),
+                                    subtitle: u.description.isEmpty
+                                        ? null
+                                        : Text(u.description,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis),
+                                    onTap: () => Navigator.pop(context, u),
+                                  ),
+                              ],
+                            ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancelar')),
+      ],
+    );
+  }
 }
 
 /// Dispara [onEnd] quando a lista está perto do fim (paginação infinita).

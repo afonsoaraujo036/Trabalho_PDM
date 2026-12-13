@@ -62,7 +62,7 @@ class _SearchViewState extends State<_SearchView> {
                     ? 'Nome de utilizador'
                     : (vm.byIngredient
                         ? 'Ingrediente (ex.: bacalhau)'
-                        : 'Título, descrição ou ingrediente'),
+                        : 'Título da receita'),
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _controller.text.isEmpty
                     ? null
@@ -96,6 +96,7 @@ class _SearchViewState extends State<_SearchView> {
                 if (vm.mode == SearchMode.recipes)
                   FilterChip(
                     label: const Text('Só ingredientes'),
+                    showCheckmark: false,
                     selected: vm.byIngredient,
                     onSelected: vm.setByIngredient,
                   ),

@@ -10,7 +10,7 @@ Flutter (MVVM + Provider) + 4 microserviços FastAPI, cada um com a sua base de 
 - **16 categorias**, incluindo cozinhas do mundo (Portuguesa, Italiana, Asiática, Mexicana, Indiana, Brasileira, Mediterrânica).
 - **Feed** ordenável (populares, recentes, melhor avaliadas, mais vistas) e filtrável por categoria e **dificuldade**.
 - **«Para ti»**: os interesses do perfil são escolhidos entre as categorias e essas receitas aparecem primeiro.
-- **Pesquisa** por texto (título, descrição e ingredientes) ou só por ingrediente.
+- **Pesquisa** por título de receita, só por ingrediente, ou por utilizador.
 - **Avisos** dentro da app e **dashboard** com a atividade das tuas receitas no período escolhido.
 
 ## Estado

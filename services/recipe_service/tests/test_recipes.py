@@ -104,8 +104,8 @@ def test_search_filters_and_pagination(client):
 
     titles = lambda **p: sorted(x["title"] for x in client.get("/recipes", params=p).json())
     assert titles(q="CHOCOLATE") == ["Bolo de chocolate"]           # título (sem distinguir maiúsculas)
-    assert titles(q="reconfortante") == ["Sopa de legumes"]         # descrição
-    assert titles(q="cenoura") == ["Sopa de legumes"]               # ingrediente via q
+    assert titles(q="reconfortante") == []                          # descrição não entra em q
+    assert titles(q="cenoura") == []                                # ingrediente não entra em q
     assert titles(ingredient="ovo") == ["Bife com ovo", "Bolo de chocolate"]
     assert titles(category="sopas") == ["Sopa de legumes"]
     assert titles(category="sopas", q="bolo") == []
