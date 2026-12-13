@@ -85,6 +85,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Entra na tua conta para usar esta funcionalidade.'), findsOneWidget);
     expect(tester.takeException(), isNull);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(find.text('Entra na tua conta para usar esta funcionalidade.'), findsNothing);
+    await tester.tap(find.text('Abrir mensagens'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Entrar'));
     await tester.pumpAndSettle();
     expect(auth.status, AuthStatus.loggedOut);

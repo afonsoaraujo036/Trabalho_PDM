@@ -38,11 +38,9 @@ class _StatsViewState extends State<_StatsView> {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(16),
           children: [
-            const Text(
-              'Atividade registada no período selecionado, não os totais atuais. '
-              'Retirar um gosto ou apagar um comentário não reduz estes números. '
-              'Nas receitas, contam apenas ações de outras pessoas ou visitantes. '
-              'Ações não recebidas durante falhas de serviços podem não aparecer.',
+            Text(
+              'Ações registadas no período escolhido.',
+              style: TextStyle(color: Colors.grey.shade700),
             ),
             const SizedBox(height: 12),
             Wrap(

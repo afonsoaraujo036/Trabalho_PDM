@@ -20,6 +20,8 @@ bool requireSession(BuildContext context) {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(
       duration: const Duration(seconds: 4),
+      // Com ação, o Flutter mantém o aviso aberto por omissão; aqui deve fechar sozinho.
+      persist: false,
       content: const Text('Entra na tua conta para usar esta funcionalidade.'),
       action: SnackBarAction(label: 'Entrar', onPressed: auth.logout),
     ));
